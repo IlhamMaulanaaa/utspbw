@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GoMount</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600;700&family=Poppins:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'EB Garamond', serif;
+      color: #fff;
+    }
+
+    .navbar-glass {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .navbar .menu-text {
+      font-size: 0.8rem;
+      color: white;
+    }
+
+    .navbar-brand {
+      color: white;
+      text-align: center;
+    }
+
+    .navbar-brand span {
+      display: block;
+      font-size: 0.9rem;
+    }
+
+    .navbar a,
+    .navbar span {
+      color: white;
+    }
+
+    .book-btn {
+      color: #0C5C40 !important;
+      background-color: white;
+      border-radius: 50px;
+      padding: 6px 18px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+    }
+
+    .book-btn:hover {
+      background-color: green;
+      color: white;
+    }
+
+    /* dropdown menu di icon hamburger menu */
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      /* muncul tepat di bawah tombol */
+      left: 0;
+      background-color: #0C5C40;
+      color: white;
+      display: none;
+      /* awalnya disembunyikan */
+      min-width: 150px;
+      border-radius: 8px;
+      z-index: 1000;
+    }
+
+    .dropdown-menu li {
+      padding: 10px;
+    }
+
+    .dropdown-menu li a {
+      color: white;
+      text-decoration: none;
+      display: block;
+    }
+
+    .dropdown-menu li a:hover {
+      background-color: #ffffff;
+      border-radius: 5px;
+    }
+
+    /* hero */
+    .hero {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      z-index: 1;
+      padding: 20px;
+    }
+
+    /* popup detail join trip */
+    .modal.modal-slide-up .modal-dialog {
+      transform: translateY(100%);
+      transition: transform 0.4s ease;
+    }
+
+    .modal.fade.show .modal-dialog {
+      transform: translateY(0);
+    }
+
+    .height-img {
+      width: 300px;
+      height: 250px;
+    }
+
+    .trip-container {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .trip-cards {
+      scroll-behavior: smooth;
+    }
+
+    .card {
+      width: 540px;
+    }
+
+    .flip-card {
+      background-color: transparent;
+      width: 250px;
+      height: 250px;
+      perspective: 1000px;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+
+    .flip-card:hover .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    /* Front: image */
+    .flip-card-front img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      /* crop otomatis */
+      display: block;
+    }
+
+    /* Back: text */
+    .flip-card-back {
+      background-color: #0C5C40;
+      color: white;
+      transform: rotateY(180deg);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 15px;
+    }
+
+    .flip-card-back h5 {
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .flip-card-back p {
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar navbar-expand-lg navbar-glass fixed-top py-3">
+    <div class="container d-flex justify-content-between align-items-center">
+
+      <div class="d-flex align-items-center position-relative">
+        <button id="menuBtn" class="btn text-white border-0">
+          <i class="bi bi-list display-6"></i>
+        </button>
+        <span class="ms-2 menu-text">MENU</span>
+
+        <!-- Dropdown Menu -->
+        <ul id="dropdownMenu" class="dropdown-menu list-unstyled p-2 shadow rounded">
+          <li><a href="#trips" class="dropdown-item">Trips</a></li>
+          <li><a href="#gallery" class="dropdown-item">Gallery</a></li>
+        </ul>
+      </div>
+
+      <!-- Center: Logo -->
+      <a class="navbar-brand mx-auto text-white fw-bold" href="#">
+        <div class="fw-bold" style="font-size: 1.4rem;">GaMount</div>
+        <span>Mountain Trip</span>
+      </a>
+
+      <!-- Right: Phone + Book Now -->
+      <div class="d-flex align-items-center">
+        <a href="https://wa.me/6282328753061" class="book-btn text-decoration-none">KONTAK KAMI</a>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero">
+    <video autoplay muted loop playsinline class="hero-video">
+      <source src="https://v1.pinimg.com/videos/mc/720p/99/a3/80/99a380aa973b6742570e86f1d3c53a91.mp4" type="video/mp4">
+    </video>
+    <h1>Discover the magic of Mohonk.</h1>
+    <div class="theme-switch mt-3">
+    </div>
+
+  </section>
+  <!-- section join trip -->
+  <section id="trips" class="py-5" style="background-color: #E3ECE4;">
+    <div class="container text-center">
+      <h2 class="fw-bold mb-3" style="font-family: 'EB Garamond', serif; color:#0C5C40;">Special Open Trip</h2>
+      <p class="mb-5" style="max-width:600px; margin:auto; color:#0C5C40;">
+        Rasakan petualangan mendaki yang berkesan tanpa repot logistik. Kami siapkan semuanya agar kamu tinggal
+        menikmati alam.
+      </p>
+
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <button class="btn btn-outline-success" id="prevTrip">←</button>
+        <button class="btn btn-outline-success" id="nextTrip">→</button>
+      </div>
+
+      <div class="trip-container d-flex overflow-hidden">
+        <div class="trip-cards d-flex gap-3">
+
+          <!-- Card 1: Ranu Kumbolo -->
+          <div class="card mb-3 p-0" style="min-width: 300px;">
+            <div class="row g-0">
+              <div class="col-4">
+                <img src="https://i.pinimg.com/736x/a0/d4/5f/a0d45fb1317e30fd195eaedb823a5caf.jpg"
+                  class="height-img img-fluid rounded-start" alt="Ranu Kumbolo">
+              </div>
+              <div class="col-8">
+                <div class="card-body text-start">
+                  <h5 class="card-title fs-2 fw-bold">Ranu Kumbolo</h5>
+                  <p class="card-text" style="font-size: 12px;">Nikmati keindahan danau legendaris di jalur pendakian
+                    Semeru bersama tim profesional kami. Pendakian santai, aman, dan penuh kehangatan alam.</p>
+                  <p class="card-text"><small class="text-body-secondary">Last updated 2 week ago</small></p>
+                  <button class="btn btn-outline-success rounded-pill px-2 py-1" data-bs-toggle="modal"
+                    data-bs-target="#tripDetail">Join Trip →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Card 2: Merbabu -->
+          <div class="card mb-3 p-0" style="min-width: 300px;">
+            <div class="row g-0">
+              <div class="col-4">
+                <img src="https://i.pinimg.com/originals/ae/c7/26/aec7263b6846560117b823188f32e184.jpg"
+                  class="height-img img-fluid rounded-start" alt="Merbabu">
+              </div>
+              <div class="col-8">
+                <div class="card-body text-start">
+                  <h5 class="card-title fs-2 fw-bold">Gunung Merbabu</h5>
+                  <p class="card-text" style="font-size: 12px;">Rasakan sensasi mendaki gunung dengan pemandangan savana
+                    dan hutan yang memukau. Petualangan seru dan aman bersama tim profesional.</p>
+                  <p class="card-text"><small class="text-body-secondary">Last updated 5 mins ago</small></p>
+                  <button class="btn btn-outline-success rounded-pill px-2 py-1" data-bs-toggle="modal"
+                    data-bs-target="#tripDetail">Join Trip →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Card 3: Lawu -->
+          <div class="card mb-3 p-0" style="min-width: 300px;">
+            <div class="row g-0">
+              <div class="col-4">
+                <img src="https://i.pinimg.com/1200x/be/44/34/be4434e7df5a1364a57640fdd46b9a0e.jpg"
+                  class="height-img img-fluid rounded-start" alt="Lawu">
+              </div>
+              <div class="col-8">
+                <div class="card-body text-start">
+                  <h5 class="card-title fs-2 fw-bold">Gunung Lawu</h5>
+                  <p class="card-text" style="font-size: 12px;">Nikmati perjalanan mendaki yang menenangkan dengan
+                    pemandangan sunrise dan hutan tropis. Aman dan nyaman untuk semua pendaki.</p>
+                  <p class="card-text"><small class="text-body-secondary">Last updated 2 mins ago</small></p>
+                  <button class="btn btn-outline-success rounded-pill px-2 py-1" data-bs-toggle="modal"
+                    data-bs-target="#tripDetail">Join Trip →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="modal fade" id="tripDetail" tabindex="-1" aria-labelledby="tripDetailLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-slide-up">
+      <div class="modal-content border-0" style="border-radius: 20px; overflow: hidden;">
+        <div class="modal-header" style="background-color: #0C5C40; color: #E3ECE4;">
+          <h5 class="modal-title" id="tripDetailLabel" style="font-family: 'EB Garamond', serif;">
+            Ranu Kumbolo Adventure
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" style="background-color: #E3ECE4; color: #0C5C40;">
+          <p>
+            Nikmati keindahan danau legendaris di jalur pendakian Semeru bersama tim profesional kami.
+            Pendakian santai, aman, dan penuh kehangatan alam.
+          </p>
+          <ul>
+            <li>Transport Meeting Point – Basecamp PP</li>
+            <li>Tenda dome, matras, dan alat makan lengkap</li>
+            <li>Makan 5x + buah segar + kopi/teh jahe sepuasnya</li>
+            <li>Tiket masuk Ranu Kumbolo & Ranu Regulo</li>
+            <li>Porter logistik, P3K standar, dan asuransi pendakian</li>
+          </ul>
+          <p class="mt-3"><strong>Harga mulai Rp699.000/pax</strong></p>
+        </div>
+        <div class="modal-footer" style="background-color: #E3ECE4;">
+          <button type="button" class="btn btn-success rounded-pill px-4" data-bs-dismiss="modal">Join Trip</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== gallery dan testimoni ===== -->
+  <div id="gallery" class="container my-5">
+    <h2 class="text-center mb-4 text-success-emphasis">Gallery dan Testimoni</h2>
+
+    <!-- Baris 1 -->
+    <div class="row g-4 justify-content-center mb-4">
+      <!-- Card 1 -->
+      <div class="col-6 col-md-3">
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <img src="https://i.pinimg.com/736x/80/51/f5/8051f596273f1e8ef0955350da044deb.jpg" alt="Ranu Kumbolo">
+            </div>
+            <div class="flip-card-back">
+              <h5>Ilham Maulana</h5>
+              <p>"Pengalaman mendaki yang luar biasa! Semua disiapkan dengan profesional dan nyaman."</p>
+              <span class="date">18 Agustus 2025</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col-6 col-md-3">
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <img src="https://i.pinimg.com/1200x/78/52/aa/7852aaa8ad262d8ed41edc1d4645b255.jpg" alt="Merbabu">
+            </div>
+            <div class="flip-card-back">
+              <h5>Susi Santoso</h5>
+              <p>"Pemandangan gunung Merbabu tak terlupakan. Timnya ramah dan aman."</p>
+              <span class="date">22 Agustus 2024</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="col-6 col-md-3">
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <img src="https://i.pinimg.com/1200x/5c/b3/9e/5cb39ed7e8bf3e4d1879db292e191cf4.jpg" alt="Ranu Kumbolo">
+            </div>
+            <div class="flip-card-back">
+              <h5>Budi Hartono</h5>
+              <p>"Pendakian sangat menyenangkan, aman dan nyaman."</p>
+              <span class="date">25 Mei 2025</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="col-6 col-md-3">
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <img src="https://i.pinimg.com/1200x/eb/ec/3e/ebec3e000638909287bf82ff4590ba07.jpg" alt="Merbabu">
+            </div>
+            <div class="flip-card-back">
+              <h5>Ani Lestari</h5>
+              <p>"Pemandangan gunung yang indah, tim profesional."</p>
+              <span class="date">10 Januari 2025</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Baris 2 -->
+    <div class="row g-4 justify-content-center">
+      <!-- Card 5 -->
+      <div class="col-6 col-md-3">
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <img src="https://i.pinimg.com/1200x/f4/69/dc/f469dcca4bcd969994a7cf1a25feb943.jpg" alt="Lawu">
+            </div>
+            <div class="flip-card-back">
+              <h5>Rina Dewi</h5>
+              <p>"Sunrise di Gunung Lawu luar biasa. Sangat direkomendasikan!"</p>
+              <span class="date">14 April 2025</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="col-6 col-md-3">
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <img src="https://i.pinimg.com/736x/8e/03/a9/8e03a90a958389109b9eadd550fb40a4.jpg" alt="Semeru">
+            </div>
+            <div class="flip-card-back">
+              <h5>Agus Santoso</h5>
+              <p>"Pendakian ke Semeru lancar dan aman. Tim profesional."</p>
+              <span class="date">21 Juli 2025</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 7 -->
+      <div class="col-6 col-md-3">
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <img src="https://i.pinimg.com/1200x/70/ac/5d/70ac5d93fbd097e593c245ea5a19c3ac.jpg" alt="Bromo">
+            </div>
+            <div class="flip-card-back">
+              <h5>Rafi Putra</h5>
+              <p>"Sunset di Bromo menakjubkan. Pengalaman tak terlupakan."</p>
+              <span class="date">30 Juni 2025</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 8 -->
+      <div class="col-6 col-md-3">
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <img src="https://i.pinimg.com/736x/31/14/6c/31146ca5bccb4341d1c46692630077fa.jpg" alt="Rinjani">
+            </div>
+            <div class="flip-card-back">
+              <h5>Dewi Anggraini</h5>
+              <p>"Pendakian Rinjani luar biasa. Fasilitas lengkap dan nyaman."</p>
+              <span class="date">29 Oktober 2025</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const dropdownMenu = document.getElementById('dropdownMenu');
+
+    menuBtn.addEventListener('click', (e) => {
+      e.stopPropagation(); // supaya klik tombol tidak menutup langsung
+      dropdownMenu.style.display = dropdownMenu.style.display === 'block' ? 'none' : 'block';
+    });
+
+    // klik di luar menu → tutup dropdown
+    document.addEventListener('click', () => {
+      dropdownMenu.style.display = 'none';
+    });
+
+    const tripContainer = document.querySelector('.trip-container');
+    const btnNext = document.getElementById('nextTrip');
+    const btnPrev = document.getElementById('prevTrip');
+
+    btnNext.addEventListener('click', () => {
+      tripContainer.scrollBy({ left: 560, behavior: 'smooth' });
+    });
+
+    btnPrev.addEventListener('click', () => {
+      tripContainer.scrollBy({ left: -560, behavior: 'smooth' });
+    });
+
+  </script>
+
+</body>
+
+</html>
